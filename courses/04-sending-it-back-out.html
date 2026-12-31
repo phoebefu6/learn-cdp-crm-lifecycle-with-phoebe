@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- social:start -->
+<meta name="description" content="Session 4 of 6. Copy an audience from the warehouse into the email tool every night, then let 90 days pass for 8,000 constructed customers. Remove the contact limit, slow down the sync, and count messages, goodbyes and orders.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Learn with Phoebe">
+<meta property="og:title" content="Sending it back out: reverse ETL - learn cdp and crm lifecycle with phoebe">
+<meta property="og:description" content="Session 4 of 6. Remove the contact limit: twice the messages, four times the goodbyes, no more orders.">
+<meta property="og:url" content="https://phoebefu6.github.io/learn-cdp-crm-lifecycle-with-phoebe/courses/04-sending-it-back-out.html">
+<meta property="og:image" content="https://phoebefu6.github.io/learn-cdp-crm-lifecycle-with-phoebe/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sending it back out: reverse ETL - learn cdp and crm lifecycle with phoebe">
+<meta name="twitter:description" content="Session 4 of 6. A nightly sync, a contact limit and 90 days on the bench.">
+<meta name="twitter:image" content="https://phoebefu6.github.io/learn-cdp-crm-lifecycle-with-phoebe/assets/og-cover.png">
+<!-- social:end -->
+<title>Session 4 · Sending it back out: reverse ETL - learn cdp and crm lifecycle with phoebe</title>
+<link rel="stylesheet" href="../assets/style.css?v=1">
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="wrap">
+    <span class="crumb"><a href="../index.html">learn-cdp-crm-lifecycle-with-phoebe</a> / Session 4 of 6</span>
+    <button class="btn" id="toggle-all" type="button">Expand all</button>
+    <button class="btn primary" id="zoom-toggle" type="button">Projector zoom: off</button>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="eyebrow">Learn CDP and CRM Lifecycle with Phoebe · Session 4 of 6</div>
+    <h1>Sending it back out: <span class="accent">reverse ETL</span></h1>
+    <p class="sub">The audience is ready, but it lives in the warehouse. The messages leave from the email tool. Tonight you connect the two and let a whole quarter pass. Then you press the two buttons that no real company should press.</p>
+    <div class="chip-row">
+      <span class="chip level">🟡 Core</span>
+      <span class="chip audience">CRM and lifecycle people</span>
+      <span class="chip audience">Analysts and data engineers</span>
+      <span class="chip time">45 min</span>
+    </div>
+    <div class="agenda">
+      <span class="a1" style="flex:1">0-3 · Welcome</span>
+      <span class="a2" style="flex:4">3-18 · Sync, limit, 90 days</span>
+      <span class="a3" style="flex:5">18-40 · Build-along: break the plan twice</span>
+      <span class="a4" style="flex:1">40-45 · Q&amp;A</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="section" id="intro">
+    <div class="section-kicker">
+      <span class="klabel">Part 0</span>
+      <h2>Where we start</h2>
+    </div>
+    <p class="lede">Kettle &amp; Co has 2,654 people in the audience "due for more tea". The reminder may go up to three times, 14 days apart, and it stops when somebody orders. Other teams write to the same people: a newsletter, two offers and app news every week.</p>
+
+    <div class="legend">
+      <span class="pill">🎫 Clear all three quiz questions to stamp your passport</span>
+      <span class="pill">Live = presented in the 45 minutes</span>
+      <span class="pill">Self-study = the full depth, after class</span>
+      <span class="pill">★ Build-along = do it yourself</span>
+    </div>
+
+    <div class="callout win">
+      <p><strong>★ What you walk out with tonight.</strong> You can explain a sync as add, update and remove. You can set a contact limit that counts all teams. And you have watched 90 days of the same customers under six different plans.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-1">
+    <div class="section-kicker">
+      <span class="klabel">Part 1 · covers reverse ETL, add, update and remove</span>
+      <h2>What travels at night</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">Normal pipelines bring data into the warehouse. <strong>Reverse ETL</strong> takes results back out, into the tools where people work. ETL stands for extract, transform, load. Every night it compares two lists and sends the differences.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="One night of syncing. Left, the audience in the warehouse tonight: Priya, Kenji and Omar. Right, the list in the email tool from last night: Priya, Kenji and Dana. The comparison gives three kinds of change: add Omar, update Kenji whose number of days changed, remove Dana who ordered. The red note says that the third kind is the one that people forget.">
+        <defs>
+          <filter id="s4aSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="15" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <pattern id="s4aHc" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(-38)"><line x1="0" y1="0" x2="0" y2="7" stroke="#0479A4" stroke-width="1" opacity=".5"/></pattern>
+          <marker id="s4aAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#142024" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .s4aH { font: 800 12px Inter, sans-serif; fill: #142024; }
+          .s4aL { font: 600 12px Inter, sans-serif; fill: #142024; }
+          .s4aK { font: 400 11px Inter, sans-serif; fill: #142024; }
+          .s4aA { font: 700 11px Inter, sans-serif; fill: #02465E; }
+          .s4aN { font: 400 12px Inter, sans-serif; fill: #4D5F66; }
+          .s4aR { font: 700 11px Inter, sans-serif; fill: #991B1B; }
+        </style>
+        <g filter="url(#s4aSk)" fill="none" stroke="#142024" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="24" y="50" width="190" height="48" rx="6" transform="rotate(-0.5 119 74)" fill="#F0F9FC" stroke="#02465E" stroke-width="2"/>
+          <rect x="24" y="116" width="190" height="48" rx="6" transform="rotate(0.4 119 140)" fill="#F0F9FC" stroke="#02465E" stroke-width="2"/>
+          <rect x="24" y="182" width="190" height="48" rx="6" transform="rotate(-0.3 119 206)" fill="#EC8DA5" stroke="#6D0922" stroke-width="2"/>
+          <rect x="666" y="50" width="190" height="48" rx="6" transform="rotate(0.4 761 74)" fill="#F0F9FC" stroke="#02465E" stroke-width="2"/>
+          <rect x="666" y="116" width="190" height="48" rx="6" transform="rotate(-0.4 761 140)" fill="#F0F9FC" stroke="#02465E" stroke-width="2"/>
+          <rect x="666" y="248" width="190" height="48" rx="6" transform="rotate(0.5 761 272)" fill="#FEF2F2" stroke="#991B1B" stroke-width="2"/>
+          <rect x="330" y="50" width="220" height="48" rx="6" fill="#FFFFFF" stroke="#B3DFEF" stroke-width="1.6"/>
+          <rect x="330" y="116" width="220" height="48" rx="6" transform="rotate(0.4 440 140)" fill="#FFFFFF" stroke="#02465E" stroke-width="2"/>
+          <rect x="330" y="182" width="220" height="48" rx="6" transform="rotate(-0.4 440 206)" fill="#EC8DA5" stroke="#6D0922" stroke-width="2"/>
+          <rect x="330" y="248" width="220" height="48" rx="6" transform="rotate(0.4 440 272)" fill="#FEF2F2" stroke="#991B1B" stroke-width="2.4"/>
+          <path d="M218 74 L324 74" fill="none" stroke="#142024" stroke-width="1.6"/>
+          <path d="M218 140 L324 140" fill="none" stroke="#142024" stroke-width="1.6"/>
+          <path d="M218 206 L324 206" fill="none" stroke="#142024" stroke-width="2" marker-end="url(#s4aAr)"/>
+          <path d="M554 74 L660 74" fill="none" stroke="#142024" stroke-width="1.6"/>
+          <path d="M554 140 L660 140" fill="none" stroke="#142024" stroke-width="2" marker-end="url(#s4aAr)"/>
+          <path d="M554 206 L660 206" fill="none" stroke="#142024" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#s4aAr)"/>
+          <path d="M554 272 L660 272" fill="none" stroke="#991B1B" stroke-width="2.4" marker-end="url(#s4aAr)"/>
+          <rect x="666" y="182" width="190" height="48" rx="6" fill="none" stroke="#6D0922" stroke-width="1.6" stroke-dasharray="6 5"/>
+        </g>
+        <text class="s4aA" x="24" y="30">AUDIENCE IN THE WAREHOUSE, TONIGHT</text>
+        <text class="s4aA" x="636" y="30">LIST IN THE EMAIL TOOL</text>
+        <text class="s4aH" x="40" y="71">Priya</text>
+        <text class="s4aK" x="40" y="88">48 days</text>
+        <text class="s4aH" x="40" y="137">Kenji</text>
+        <text class="s4aK" x="40" y="154">141 days</text>
+        <text class="s4aH" x="40" y="203">Omar</text>
+        <text class="s4aK" x="40" y="220">35 days</text>
+        <text class="s4aH" x="682" y="71">Priya</text>
+        <text class="s4aK" x="682" y="88">48 days</text>
+        <text class="s4aH" x="682" y="137">Kenji</text>
+        <text class="s4aK" x="682" y="154">140 days</text>
+        <text class="s4aH" x="682" y="269">Dana</text>
+        <text class="s4aK" x="682" y="286">90 days, ordered today</text>
+        <text class="s4aL" x="440" y="79" text-anchor="middle">same: do nothing</text>
+        <text class="s4aH" x="440" y="137" text-anchor="middle">UPDATE</text>
+        <text class="s4aK" x="440" y="154" text-anchor="middle">the number changed</text>
+        <text class="s4aH" x="440" y="203" text-anchor="middle">ADD</text>
+        <text class="s4aK" x="440" y="220" text-anchor="middle">new in the audience</text>
+        <text class="s4aR" x="440" y="269" text-anchor="middle">REMOVE</text>
+        <text class="s4aK" x="440" y="286" text-anchor="middle">not in the audience any more</text>
+        <text class="s4aL" x="682" y="210">Omar arrives here</text>
+        <text class="s4aN" x="440" y="340" text-anchor="middle">If only ADD and UPDATE run, Dana stays on the list for ever and gets "Time to reorder?"</text>
+        <text class="s4aN" x="440" y="362" text-anchor="middle">Four constructed customers. In the warehouse Dana is not on the list tonight, so nothing there says "remove".</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - a sync carries three kinds of change, and the third one is easy to forget</figcaption>
+    </figure>
+
+    <details class="card" open>
+      <summary><span class="mode live">Live</span>The change that is easy to forget<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+<p>Adding is obvious: a new person must appear. Removing is not. Dana ordered today, so she is not in tonight's audience. But the email tool still has her from yesterday. Somebody has to say "take her out".</p>
+        <p>The products treat this as a setting of its own. In Hightouch you choose how to write new rows and, separately, what to do with rows that left. Look for that second setting before the first send.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>Compared with what?<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+<p>Some tools compare tonight's list with the list they sent last time, not with what is really in the email tool. The documentation of Fivetran Activations says this about its mirror mode. If a colleague deletes a person by hand in the email tool, the sync may not notice. Do not edit a synced list by hand.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Other places that need the list<span class="mini">2 min read</span><span class="caret">▶</span></summary>
+      <div class="body">
+<p>The email tool is only one target. The help desk can show "subscriber since March" next to a ticket. The app can show a different first screen. An advertising account can leave out people who have just bought. Each target gets only the fields that it needs. For advertising, permission must cover this use too.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="section" id="part-2">
+    <div class="section-kicker">
+      <span class="klabel">Part 2 · covers the contact limit and the hold-out group</span>
+      <h2>Two rules above all teams</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">Each team at Kettle &amp; Co plans a reasonable number of messages. The reader gets the sum. So one rule has to count all teams together: at most two messages in any seven days.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="One person over 14 days with a limit of two messages in seven days. Four teams want to write: reminder, offer from the shop, offer from the brand team, newsletter. Two messages pass on days 1 and 3. Three are stopped on days 4, 5 and 6. On day 8 the first message is more than seven days old and one passes again.">
+        <defs>
+          <filter id="s4bSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="22" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <pattern id="s4bHc" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(-38)"><line x1="0" y1="0" x2="0" y2="7" stroke="#0479A4" stroke-width="1" opacity=".5"/></pattern>
+          <marker id="s4bAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#142024" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .s4bH { font: 800 12px Inter, sans-serif; fill: #142024; }
+          .s4bL { font: 600 12px Inter, sans-serif; fill: #142024; }
+          .s4bS { font: 400 11px Inter, sans-serif; fill: #4D5F66; }
+          .s4bK { font: 400 11px Inter, sans-serif; fill: #142024; }
+          .s4bA { font: 700 11px Inter, sans-serif; fill: #02465E; }
+          .s4bN { font: 400 12px Inter, sans-serif; fill: #4D5F66; }
+        </style>
+        <g filter="url(#s4bSk)" fill="none" stroke="#142024" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M164 214 L880 214" fill="none" stroke="#142024" stroke-width="2"/>
+          <rect x="180" y="60" width="344" height="144" rx="6" fill="url(#s4bHc)" stroke="#B3DFEF" stroke-width="1.4"/>
+          <rect x="185" y="129" width="30" height="22" rx="3" fill="#B3DFEF" stroke="#02465E" stroke-width="2"/>
+          <path d="M186 130 L200 142 L214 130" fill="none" stroke="#02465E" stroke-width="1.6"/>
+          <rect x="285" y="87" width="30" height="22" rx="3" fill="#B3DFEF" stroke="#02465E" stroke-width="2"/>
+          <path d="M286 88 L300 100 L314 88" fill="none" stroke="#02465E" stroke-width="1.6"/>
+          <rect x="335" y="163" width="30" height="22" rx="3" fill="#FFFFFF" stroke="#4D5F66" stroke-width="1.4"/>
+          <rect x="385" y="129" width="30" height="22" rx="3" fill="#FFFFFF" stroke="#4D5F66" stroke-width="1.4"/>
+          <rect x="435" y="129" width="30" height="22" rx="3" fill="#FFFFFF" stroke="#4D5F66" stroke-width="1.4"/>
+          <rect x="535" y="129" width="30" height="22" rx="3" fill="#B3DFEF" stroke="#02465E" stroke-width="2"/>
+          <path d="M536 130 L550 142 L564 130" fill="none" stroke="#02465E" stroke-width="1.6"/>
+          <rect x="635" y="163" width="30" height="22" rx="3" fill="#B3DFEF" stroke="#02465E" stroke-width="2"/>
+          <path d="M636 164 L650 176 L664 164" fill="none" stroke="#02465E" stroke-width="1.6"/>
+          <rect x="735" y="129" width="30" height="22" rx="3" fill="#FFFFFF" stroke="#4D5F66" stroke-width="1.4"/>
+          <rect x="785" y="129" width="30" height="22" rx="3" fill="#FFFFFF" stroke="#4D5F66" stroke-width="1.4"/>
+          <path d="M550 80 L550 118" fill="none" stroke="#142024" stroke-width="1.6" marker-end="url(#s4bAr)"/>
+          <rect x="150" y="262" width="30" height="22" rx="3" fill="#B3DFEF" stroke="#02465E" stroke-width="2"/>
+          <rect x="260" y="262" width="30" height="22" rx="3" fill="#FFFFFF" stroke="#4D5F66" stroke-width="1.4"/>
+        </g>
+        <text class="s4bS" x="200" y="232" text-anchor="middle">1</text>
+        <text class="s4bS" x="250" y="232" text-anchor="middle">2</text>
+        <text class="s4bS" x="300" y="232" text-anchor="middle">3</text>
+        <text class="s4bS" x="350" y="232" text-anchor="middle">4</text>
+        <text class="s4bS" x="400" y="232" text-anchor="middle">5</text>
+        <text class="s4bS" x="450" y="232" text-anchor="middle">6</text>
+        <text class="s4bS" x="500" y="232" text-anchor="middle">7</text>
+        <text class="s4bS" x="550" y="232" text-anchor="middle">8</text>
+        <text class="s4bS" x="600" y="232" text-anchor="middle">9</text>
+        <text class="s4bS" x="650" y="232" text-anchor="middle">10</text>
+        <text class="s4bS" x="700" y="232" text-anchor="middle">11</text>
+        <text class="s4bS" x="750" y="232" text-anchor="middle">12</text>
+        <text class="s4bS" x="800" y="232" text-anchor="middle">13</text>
+        <text class="s4bS" x="850" y="232" text-anchor="middle">14</text>
+        <text class="s4bA" x="24" y="232">DAY</text>
+        <text class="s4bH" x="24" y="104">Reminder</text>
+        <text class="s4bH" x="24" y="142">Offers</text>
+        <text class="s4bH" x="24" y="180">Newsletter</text>
+        <text class="s4bA" x="182" y="50">ANY SEVEN DAYS: AT MOST TWO</text>
+        <text class="s4bL" x="538" y="70">day 1 is now seven days ago: there is room again</text>
+        <text class="s4bK" x="190" y="278">sent</text>
+        <text class="s4bK" x="300" y="278">stopped by the limit, not sent later</text>
+        <text class="s4bN" x="440" y="320" text-anchor="middle">An example of one person. The bench uses the same rule for everybody, every day.</text>
+        <text class="s4bN" x="440" y="342" text-anchor="middle">When two messages want the same day, the reminder goes first, then offers, then the newsletter.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - the limit counts all teams together, because the reader does</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>The limit counts the reader, not the campaign<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+<p>Products call this frequency capping or smart sending. Braze lets you set a limit across campaigns. Klaviyo skips a person who got an email in the last 16 hours, if you keep its standard setting, and this covers marketing messages only.</p>
+        <p>A message about a parcel is not marketing and should not be counted or stopped. Keep a short list of such service messages, and do not let offers hide in it.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>Who gets nothing, and why<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+<p>Before day 1 a random draw puts 20% of the audience aside. They get no marketing for 90 days. This is the <strong>hold-out group</strong>. The other people can only be compared with them, because both groups had the same weather, the same prices and the same season.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Which message goes first?<span class="mini">2 min read</span><span class="caret">▶</span></summary>
+      <div class="body">
+<p>With a limit, messages compete. If the newsletter goes out on Monday, the reminder may have to stay at home on Wednesday. Decide the order on purpose. On our bench the reminder goes first, then the offers, then the newsletter, then app news. With a limit of two, app news never gets a turn. That is a result of the order, and somebody should know it.</p>
+        <p>For the wider choice between channels see <a href="https://phoebefu6.github.io/learn-marketing-analytics-with-phoebe/courses/a3-paid-and-lifecycle-channels.html">Marketing Analytics, paid and lifecycle channels&nbsp;↗</a>.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="section" id="bench">
+    <div class="section-kicker">
+      <span class="klabel">Try it</span>
+      <h2>Let 90 days pass</h2>
+      <span class="tag demo">★ used in the build-along</span>
+    </div>
+    <p class="lede">Start with the calm plan. Then press "Remove the contact limit" and "Sync that never removes anybody". Watch the cards, and then the band around the extra orders.</p>
+
+    <div id="cdc-bench"></div>
+  </section>
+
+  <section class="section" id="part-3">
+    <div class="section-kicker">
+      <span class="klabel">Part 3 · covers what the six plans did</span>
+      <h2>More messages, more goodbyes</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">Without a limit the same people get about twice as many messages. Four times as many leave the list. The number of orders does not grow, because in this model each recent message weakens the next one.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 408" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The calm plan against no contact limit, as three pairs of bars. Messages: 54,215 against 110,976. People who left the list: 32 against 128. Extra orders per 1,000 people in the model: 36.6 against 36.6.">
+        <defs>
+          <filter id="s4cSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="24" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <pattern id="s4cHc" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(-38)"><line x1="0" y1="0" x2="0" y2="7" stroke="#0479A4" stroke-width="1" opacity=".5"/></pattern>
+          <marker id="s4cAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#142024" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .s4cH { font: 800 12px Inter, sans-serif; fill: #142024; }
+          .s4cL { font: 600 12px Inter, sans-serif; fill: #142024; }
+          .s4cV { font: 800 18px Inter, sans-serif; fill: #02465E; }
+          .s4cN { font: 400 12px Inter, sans-serif; fill: #4D5F66; }
+        </style>
+        <g filter="url(#s4cSk)" fill="none" stroke="#142024" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="170" y="52" width="273.576" height="32" rx="3" fill="#B3DFEF" stroke="#02465E" stroke-width="2"/>
+          <rect x="170" y="90" width="560" height="32" rx="3" fill="#FEF2F2" stroke="#991B1B" stroke-width="2"/>
+          <rect x="170" y="160" width="140" height="32" rx="3" fill="#B3DFEF" stroke="#02465E" stroke-width="2"/>
+          <rect x="170" y="198" width="560" height="32" rx="3" fill="#FEF2F2" stroke="#991B1B" stroke-width="2"/>
+          <rect x="170" y="268" width="560" height="32" rx="3" fill="#B3DFEF" stroke="#02465E" stroke-width="2"/>
+          <rect x="170" y="306" width="559.236" height="32" rx="3" fill="#B3DFEF" stroke="#02465E" stroke-width="2"/>
+        </g>
+        <text class="s4cH" x="24" y="42">messages sent in 90 days</text>
+        <text class="s4cL" x="24" y="73">at most 2 in 7 days</text>
+        <text class="s4cL" x="24" y="111">no limit</text>
+        <text class="s4cV" x="453.576" y="75">54,215</text>
+        <text class="s4cV" x="740" y="113">110,976</text>
+        <text class="s4cH" x="24" y="150">people who left the list</text>
+        <text class="s4cL" x="24" y="181">at most 2 in 7 days</text>
+        <text class="s4cL" x="24" y="219">no limit</text>
+        <text class="s4cV" x="320" y="183">32</text>
+        <text class="s4cV" x="740" y="221">128</text>
+        <text class="s4cH" x="24" y="258">extra orders per 1,000 people, in the model</text>
+        <text class="s4cL" x="24" y="289">at most 2 in 7 days</text>
+        <text class="s4cL" x="24" y="327">no limit</text>
+        <text class="s4cV" x="740" y="291">36.6</text>
+        <text class="s4cV" x="739.236" y="329">36.6</text>
+        <text class="s4cN" x="440" y="376" text-anchor="middle">2,140 constructed people were contacted. Messages and goodbyes: one quarter. Extra orders: average of 20 quarters.</text>
+        <text class="s4cN" x="440" y="398" text-anchor="middle">This comes from assumed rates. Session 6 looks at measured studies.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - twice the messages, four times the goodbyes, and the same number of orders</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>The two buttons<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+<p><strong>No contact limit.</strong> 110,976 messages instead of 54,215. 128 people leave instead of 32. Extra orders per 1,000 people: 36.6 in both cases, give or take about 2, because this is an average of 20 random quarters.</p>
+        <p><strong>A sync that never removes anybody.</strong> 675 reminders go to people who had just ordered. 911 messages reach people after they said stop in the app or at the help desk. The order numbers hardly move. So a sales report would not show you this mistake. Your customers would.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>What Kettle &amp; Co can really see<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+<p>The table on the bench shows 1,332 orders from 2,140 contacted people, and 326 orders from 514 people in the hold-out group. That is 622 against 634 per 1,000. The plan looks slightly harmful: 12 fewer orders per 1,000.</p>
+        <p>But the band goes from -88 to +65. And we know the truth, because we built the model: the plan adds about 37. One quarter with 2,654 people is too small to see it. Session 6 is about this problem.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>All six plans in one table<span class="mini">3 min read</span><span class="caret">▶</span></summary>
+      <div class="body">
+<p>The first four number columns are one quarter. The last one is the model's average of 20 quarters, per 1,000 people.</p>
+<div class="tablescroll"><table class="clean">
+<tr><th>Plan</th><th>Messages</th><th>Left the list</th><th>Reminder after an order</th><th>Sent after a stop elsewhere</th><th>Extra orders</th></tr>
+<tr><td>Calm plan</td><td>54,215</td><td>32</td><td>0</td><td>0</td><td>+36.6</td></tr>
+<tr><td>No contact limit</td><td>110,976</td><td>128</td><td>0</td><td>0</td><td>+36.6</td></tr>
+<tr><td>Sync every two weeks</td><td>54,327</td><td>32</td><td>90</td><td>112</td><td>+36.6</td></tr>
+<tr><td>Sync that never removes</td><td>55,119</td><td>34</td><td>675</td><td>911</td><td>+36.0</td></tr>
+<tr><td>Reminder only</td><td>7,135</td><td>2</td><td>0</td><td>0</td><td>+12.2</td></tr>
+<tr><td>No limit and a late sync</td><td>111,340</td><td>128</td><td>81</td><td>283</td><td>+36.6</td></tr>
+</table></div>
+        <p>The reminder alone sends 7,135 messages and wins 3.7 extra orders per 1,000 messages. The calm plan with all teams wins 1.4 per 1,000 messages.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Every assumption behind these numbers<span class="mini">4 min read</span><span class="caret">▶</span></summary>
+      <div class="body">
+<p>All customers are constructed and all rates are our choice. They are not measured. You can change four of them on the bench.</p>
+        <ul>
+          <li>Each person has a hidden chance to order, between 0.2% and 1.8% a day. For 21 days after an order it falls to 30% of that. At most one order a day.</li>
+          <li>The best message raises this chance by 20% for three days. An offer has 60% of that pull, a newsletter 40%, app news 20%. If two messages overlap, the stronger one counts.</li>
+          <li>Each message in the last seven days weakens the next one by 15% and raises the risk of leaving by 30%.</li>
+          <li>The risk of leaving the list is 5 per 10,000 messages. A late reminder has no pull and doubles this risk.</li>
+          <li>Each day 4 in 10,000 people say stop in the app or at the help desk. The email tool learns it at the next sync.</li>
+          <li>Leaving the list does not change how much a person buys. One study suggests that it might, and you can set it on the bench.</li>
+          <li>There are no prices, seasons, stock or spam filters. The audience is chosen once, on day 0.</li>
+        </ul>
+        <p>One of them decides a lot: how much messages weaken each other. We tried five values for it and kept 15%. With 0%, no limit at all sells the most in the model: 61.6 extra orders per 1,000, against 42.8 with a limit of two. With 30%, a limit of two is the best: 31.2 against 21.6. So the bench does not prove that two is the right number. It shows which fact you need to find out.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p>Segment lets a team put an "exit rule" on a journey. The documentation says that it stands above all steps. When the event happens, for example an order, the person leaves at once, even in the middle of a waiting time. It is the same idea as our last-minute check. A journey needs a door that is always open.</p>
+    </div>
+  </section>
+
+  <section class="section" id="demo-1">
+    <div class="section-kicker">
+      <span class="klabel">Build-along</span>
+      <h2>Write the sync, then break the plan</h2>
+      <span class="tag demo">★ 22 min · everyone builds</span>
+    </div>
+    <p class="lede">You need the bench above and Python 3. The code uses four constructed names and a hash, nothing to install.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 318" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The nightly run as a chain of five checks: build the audience in the warehouse, put aside the hold-out group, compare with the list in the email tool, add update and remove, then before sending ask again: still allowed, and under the limit.">
+        <defs>
+          <filter id="s4dSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="35" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <pattern id="s4dHc" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(-38)"><line x1="0" y1="0" x2="0" y2="7" stroke="#0479A4" stroke-width="1" opacity=".5"/></pattern>
+          <marker id="s4dAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#142024" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .s4dH { font: 800 12px Inter, sans-serif; fill: #142024; }
+          .s4dL { font: 600 12px Inter, sans-serif; fill: #142024; }
+          .s4dK { font: 400 11px Inter, sans-serif; fill: #142024; }
+          .s4dB { font: 800 11px Inter, sans-serif; fill: #6D0922; }
+          .s4dA { font: 700 11px Inter, sans-serif; fill: #02465E; }
+          .s4dN { font: 400 12px Inter, sans-serif; fill: #4D5F66; }
+        </style>
+        <g filter="url(#s4dSk)" fill="none" stroke="#142024" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="24" y="86" width="146" height="112" rx="8" transform="rotate(-0.6 97 142)" fill="#F0F9FC" stroke="#02465E" stroke-width="2"/>
+          <path d="M173 142 L189 142" fill="none" stroke="#142024" stroke-width="1.8" marker-end="url(#s4dAr)"/>
+          <rect x="194" y="86" width="146" height="112" rx="8" transform="rotate(0.5 267 142)" fill="#EC8DA5" stroke="#6D0922" stroke-width="2.4"/>
+          <path d="M343 142 L359 142" fill="none" stroke="#142024" stroke-width="1.8" marker-end="url(#s4dAr)"/>
+          <rect x="364" y="86" width="146" height="112" rx="8" transform="rotate(-0.4 437 142)" fill="#F0F9FC" stroke="#02465E" stroke-width="2"/>
+          <path d="M513 142 L529 142" fill="none" stroke="#142024" stroke-width="1.8" marker-end="url(#s4dAr)"/>
+          <rect x="534" y="86" width="146" height="112" rx="8" transform="rotate(0.6 607 142)" fill="#F0F9FC" stroke="#02465E" stroke-width="2"/>
+          <path d="M683 142 L699 142" fill="none" stroke="#142024" stroke-width="1.8" marker-end="url(#s4dAr)"/>
+          <rect x="704" y="86" width="146" height="112" rx="8" transform="rotate(-0.5 777 142)" fill="#EC8DA5" stroke="#6D0922" stroke-width="2.4"/>
+          <path d="M130 42 L668 42" fill="none" stroke="#B3DFEF" stroke-width="2"/>
+          <path d="M704 56 L850 56" fill="none" stroke="#6D0922" stroke-width="2"/>
+          <path d="M267 202 L267 232" fill="none" stroke="#142024" stroke-width="1.6" marker-end="url(#s4dAr)"/>
+        </g>
+        <text class="s4dH" x="97" y="118" text-anchor="middle">1 · Build</text>
+        <text class="s4dK" x="97" y="142" text-anchor="middle">the audience</text>
+        <text class="s4dK" x="97" y="159" text-anchor="middle">rule of session 3</text>
+        <text class="s4dH" x="267" y="118" text-anchor="middle">2 · Set apart</text>
+        <text class="s4dK" x="267" y="142" text-anchor="middle">the hold-out</text>
+        <text class="s4dK" x="267" y="159" text-anchor="middle">the same people</text>
+        <text class="s4dK" x="267" y="176" text-anchor="middle">each time</text>
+        <text class="s4dH" x="437" y="118" text-anchor="middle">3 · Compare</text>
+        <text class="s4dK" x="437" y="142" text-anchor="middle">with the list</text>
+        <text class="s4dK" x="437" y="159" text-anchor="middle">in the email tool</text>
+        <text class="s4dH" x="607" y="118" text-anchor="middle">4 · Sync</text>
+        <text class="s4dK" x="607" y="142" text-anchor="middle">add, update</text>
+        <text class="s4dK" x="607" y="159" text-anchor="middle">and remove</text>
+        <text class="s4dH" x="777" y="118" text-anchor="middle">5 · Ask again</text>
+        <text class="s4dK" x="777" y="142" text-anchor="middle">still allowed?</text>
+        <text class="s4dK" x="777" y="159" text-anchor="middle">under the limit?</text>
+        <text class="s4dA" x="24" y="46">ONCE A NIGHT</text>
+        <text class="s4dB" x="704" y="46">BEFORE EVERY MESSAGE</text>
+        <text class="s4dL" x="267" y="250" text-anchor="middle">gets nothing for 90 days</text>
+        <text class="s4dN" x="440" y="296" text-anchor="middle">Without step 2 nobody can say later what the messages added.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - two checks happen at the last minute, because the list is already some hours old</figcaption>
+    </figure>
+
+    <div class="steps">
+      <div class="step">
+        <p><strong>Find the differences.</strong> Two small lists, three kinds of change.</p>
+        <div class="prompt-box good"><span class="label">★ Step 1 · add, update, remove</span>import hashlib
+
+warehouse = {"priya": 48, "kenji": 141, "omar": 35}          # tonight: person -&gt; days since last order
+email_tool = {"priya": 48, "kenji": 140, "dana": 90}         # what the tool still has from last night
+
+def changes(new, old):
+    return {"add":    sorted(new.keys() - old.keys()),
+            "update": sorted(k for k in new.keys() &amp; old.keys() if new[k] != old[k]),
+            "remove": sorted(old.keys() - new.keys())}
+
+print(changes(warehouse, email_tool))</div>
+        <div class="prompt-box"><span class="label">What it prints</span>{'add': ['omar'], 'update': ['kenji'], 'remove': ['dana']}</div>
+      </div>
+      <div class="step">
+        <p><strong>Forget the removal.</strong> Run the same night twice, once without and once with it. Who is still on the first list?</p>
+        <div class="prompt-box good"><span class="label">★ Step 2 · the setting that matters</span>def sync(new, old, may_remove):
+    c, out = changes(new, old), dict(old)
+    for k in c["add"] + c["update"]: out[k] = new[k]
+    if may_remove:
+        for k in c["remove"]: del out[k]
+    return out
+
+print("never removes:", sorted(sync(warehouse, email_tool, False)))
+print("removes too:  ", sorted(sync(warehouse, email_tool, True)))</div>
+        <div class="prompt-box"><span class="label">What the two lines print</span>never removes: ['dana', 'kenji', 'omar', 'priya']
+removes too:   ['kenji', 'omar', 'priya']</div>
+      </div>
+      <div class="step">
+        <p><strong>Put a group aside.</strong> A hash turns a name into a fixed number between 0 and 1. The draw looks random, and it is the same tomorrow.</p>
+        <div class="prompt-box good"><span class="label">★ Step 3 · the hold-out group</span>def held_out(person, share=0.20, name="q1-reminder"):
+    number = int(hashlib.sha256(f"{name}:{person}".encode()).hexdigest()[:8], 16) / 16**8
+    return number &lt; share
+
+people = [f"person-{i}" for i in range(2654)]
+apart = [p for p in people if held_out(p)]
+print(len(apart), "of", len(people), "get nothing")
+print("same people tomorrow:", apart == [p for p in people if held_out(p)])</div>
+        <div class="prompt-box"><span class="label">What it prints</span>542 of 2654 get nothing
+same people tomorrow: True</div>
+      </div>
+      <div class="step">
+        <p><strong>Now the bench.</strong> Read the calm plan. Then remove the limit. Write down messages, goodbyes and extra orders for both.</p>
+      </div>
+      <div class="step">
+        <p><strong>Change one assumption.</strong> Open "Change the assumed rates" and set "weakens the next" to 0%. Compare a limit of two with no limit again. What would you have to measure in your own company to know which world you live in?</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="exercise">
+    <div class="section-kicker">
+      <span class="klabel">Homework</span>
+      <h2>Before session 5</h2>
+      <span class="tag exercise">40 min</span>
+    </div>
+    <ol>
+      <li><strong>Find one sync</strong> in your company. What happens to a person who leaves the list? Look at the setting, do not guess.</li>
+      <li><strong>Count for one person.</strong> Take your own address. How many marketing messages did your company send you in the last seven days, from all teams?</li>
+      <li><strong>Measure the delay.</strong> Somebody orders at 10:00. When does the email tool know?</li>
+      <li><strong>Write the order of messages</strong> for the case that only two may go out.</li>
+    </ol>
+  </section>
+
+  <section class="section" id="quiz">
+    <div class="section-kicker">
+      <span class="klabel">Check yourself</span>
+      <h2>Three questions</h2>
+    </div>
+    <p>Clear all three and session 4 gets stamped in your passport.</p>
+
+    <div class="quiz-q" data-answer="1">
+      <p class="qtext">1 · A person buys, and still gets "time to reorder?" three weeks later. The audience rule is right. What is the most likely reason?</p>
+      <button class="qopt" type="button">A · The hold-out group is too small</button>
+      <button class="qopt" type="button">B · The sync adds people but does not remove them</button>
+      <button class="qopt" type="button">C · The contact limit is too low</button>
+      <button class="qopt" type="button">D · The email has a bad subject line</button>
+      <p class="qwhy">She left the audience, but nobody told the email tool.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="3">
+      <p class="qtext">2 · On the bench, what happened when the contact limit was removed?</p>
+      <button class="qopt" type="button">A · More orders and fewer goodbyes</button>
+      <button class="qopt" type="button">B · Fewer messages</button>
+      <button class="qopt" type="button">C · Nothing changed</button>
+      <button class="qopt" type="button">D · About twice the messages, four times the goodbyes and no more orders</button>
+      <p class="qwhy">This follows from assumed rates, above all from how much messages weaken each other.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="2">
+      <p class="qtext">3 · Contacted people order 622 per 1,000 and the hold-out group 634. The band goes from -88 to +65. What can you say?</p>
+      <button class="qopt" type="button">A · The messages do harm</button>
+      <button class="qopt" type="button">B · The messages work</button>
+      <button class="qopt" type="button">C · This quarter cannot tell</button>
+      <button class="qopt" type="button">D · The hold-out group was cheating</button>
+      <p class="qwhy">Zero lies inside the band, and so do useful gains. You need more people, more time or a stronger message.</p>
+    </div>
+
+    <p class="quiz-score"></p>
+  </section>
+
+  <section class="section" id="official">
+    <div class="section-kicker">
+      <span class="klabel">Sources covered</span>
+      <h2>What this session teaches, and where it came from</h2>
+    </div>
+    <div class="covered">
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">All numbers of the bench</span><span class="note">Computed in your browser. A separate Python version gives the same values. Only "give or take about 2" comes from one program</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">What reverse ETL is</span><span class="note"><a href="https://hightouch.com/blog/reverse-etl">Hightouch, Reverse ETL&nbsp;↗</a>. Vendor article</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">How rows are written, and what happens to rows that leave</span><span class="note"><a href="https://docs.hightouch.com/syncs/types-and-modes">Hightouch docs, sync types and modes&nbsp;↗</a> and <a href="https://fivetran.com/docs/activations/syncs">Fivetran Activations docs, syncs&nbsp;↗</a></span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Exit rules</span><span class="note"><a href="https://www.twilio.com/docs/segment/engage/journeys/v2/exit-rules">Segment docs, exit rules&nbsp;↗</a></span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Limits in products</span><span class="note"><a href="https://www.braze.com/docs/user_guide/messaging/messaging_fundamentals/rate_limiting">Braze docs, frequency capping&nbsp;↗</a> and <a href="https://help.klaviyo.com/hc/en-us/articles/115002779311">Klaviyo help, Smart Sending&nbsp;↗</a></span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">Kettle &amp; Co, its customers and every response rate</span><span class="note">Constructed. Listed in the last card of Part 3</span></div>
+    </div>
+  </section>
+
+  <section class="cheat" id="cheatsheet">
+    <h3>Session 4 cheat sheet <span>· pin this</span></h3>
+    <div class="grid-2">
+      <div class="cheat-item"><b>Reverse ETL</b><span>Results go from the warehouse back to the tools.</span></div>
+      <div class="cheat-item"><b>Three changes</b><span>Add, update, remove. Check the third.</span></div>
+      <div class="cheat-item"><b>Contact limit</b><span>Count all teams together, in any seven days.</span></div>
+      <div class="cheat-item"><b>Hold-out group</b><span>A random draw. Gets nothing. Stays the same.</span></div>
+      <div class="cheat-item"><b>Last-minute check</b><span>Still allowed? Ordered since? Under the limit?</span></div>
+      <div class="cheat-item"><b>Bench lesson</b><span>More messages are not more orders if they weaken each other.</span></div>
+    </div>
+  </section>
+
+  <div class="callout next">
+    <span class="nx-pill">Next session</span>
+    <p>One reminder for everybody is a start. But a person who bought for the first time last week needs something else than a person who has been silent for half a year. Session 5 builds three journeys and asks when each of them should begin and end.</p>
+  </div>
+
+  <footer class="pagefoot">
+    <span>Session 4 of 6 · learn-cdp-crm-lifecycle-with-phoebe · by Phoebe Fu &nbsp;·&nbsp; 📚 <a href="https://phoebefu6.github.io/learn-with-phoebe/">Learn with Phoebe ↗</a></span>
+    <span><a href="03-build-the-audience.html">← Prev: Build the audience</a> &nbsp;·&nbsp; <a href="05-journeys.html">Next: Journeys: welcome, repeat, win back →</a></span>
+  </footer>
+
+</main>
+
+<script src="../assets/cdc-data.js?v=1"></script>
+<script src="../assets/cdc-live.js?v=1"></script>
+<script src="../assets/cdc-widgets.js?v=1"></script>
+<script src="../assets/app.js?v=1"></script>
+</body>
+</html>

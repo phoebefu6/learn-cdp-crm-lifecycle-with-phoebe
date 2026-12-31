@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- social:start -->
+<meta name="description" content="Six sessions on customer data platforms and lifecycle messages: one profile from five systems, what a CDP does, how to build an audience, reverse ETL, journeys, consent and proof. Runs in your browser with constructed customers. Free, by Phoebe Fu.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learn with Phoebe">
+<meta property="og:title" content="Learn CDP and CRM Lifecycle with Phoebe">
+<meta property="og:description" content="How does one customer profile become the right message at the right time? Build the audience, sync it, let 90 days pass, and break the plan on purpose.">
+<meta property="og:url" content="https://phoebefu6.github.io/learn-cdp-crm-lifecycle-with-phoebe/">
+<meta property="og:image" content="https://phoebefu6.github.io/learn-cdp-crm-lifecycle-with-phoebe/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Learn CDP and CRM Lifecycle with Phoebe">
+<meta name="twitter:description" content="One profile, one audience, 90 days of messages. Remove the contact limit and watch people leave.">
+<meta name="twitter:image" content="https://phoebefu6.github.io/learn-cdp-crm-lifecycle-with-phoebe/assets/og-cover.png">
+<!-- social:end -->
+<title>Learn CDP and CRM Lifecycle with Phoebe</title>
+<link rel="stylesheet" href="assets/style.css?v=1">
+<style>
+
+  .stats-row { display: flex; gap: 2.4rem; margin-top: 1.5rem; flex-wrap: wrap; }
+  .stat b { display: block; font-size: 2.1rem; font-weight: 800; line-height: 1.05; font-variant-numeric: tabular-nums; }
+  .stat span { font-size: .72rem; opacity: 1; text-transform: uppercase; letter-spacing: .09em; font-weight: 600; }
+
+  .course-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+  .course-card {
+    border: 1px solid var(--hairline);
+    border-top: 4px solid var(--diff, var(--indigo));
+    border-radius: var(--radius);
+    padding: 1.2rem 1.3rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    text-decoration: none;
+    color: var(--ink);
+    background: #fff;
+    transition: box-shadow .15s ease, border-color .15s ease, transform .15s ease;
+    position: relative;
+  }
+  .course-card:hover { border-color: var(--indigo-soft); border-top-color: var(--diff, var(--indigo)); box-shadow: 0 8px 28px rgba(var(--shadow-rgb),.16); transform: translateY(-3px); }
+  .course-card .cicon { font-size: 1.7rem; line-height: 1; }
+  .course-card .cnum { font-size: .72rem; font-weight: 700; color: var(--indigo); text-transform: uppercase; letter-spacing: .1em; }
+  .course-card h3 { font-size: 1.05rem; font-weight: 800; line-height: 1.3; }
+  .course-card p { font-size: .85rem; color: var(--muted); flex: 1; }
+  .course-card .meta { display: flex; gap: .4rem; flex-wrap: wrap; }
+
+  .diff-legend { display: flex; gap: 1rem; margin-top: 1.6rem; font-size: .74rem; color: var(--muted); font-weight: 600; flex-wrap: wrap; }
+  .diff-legend i { display: inline-block; width: .85rem; height: .35rem; border-radius: 999px; margin-right: .35rem; vertical-align: middle; }
+
+  .paths { margin-top: 2.6rem; }
+  .paths h2 { font-size: 1.3rem; font-weight: 800; margin-bottom: .3rem; }
+  .paths .plede { color: var(--muted); font-size: .92rem; margin-bottom: .8rem; }
+  .path { display: flex; gap: .55rem; align-items: center; padding: .75rem 0; border-bottom: .5px solid var(--hairline); flex-wrap: wrap; }
+  .path:last-child { border-bottom: none; }
+  .path b { min-width: 15.5rem; font-size: .9rem; }
+  .path .pstep { background: var(--indigo-50); color: var(--indigo-deep); border-radius: 999px; padding: .16rem .68rem; font-weight: 700; font-size: .8rem; text-decoration: none; transition: all .12s ease; }
+  .path .pstep:hover { background: var(--indigo); color: #fff; }
+  .path .parr { color: var(--muted); font-weight: 700; }
+
+  .mm-section { margin-top: 1.6rem; }
+  .mm-section h2 { font-size: 1.3rem; font-weight: 800; margin-bottom: .2rem; }
+  .mm-section .mm-lede { color: var(--muted); font-size: .92rem; margin-bottom: .4rem; }
+  .mm-wrap { border: 1px solid var(--hairline); border-radius: var(--radius); background: linear-gradient(180deg,#fff,var(--indigo-50)); padding: .6rem; overflow-x: auto; }
+  .mm-svg { width: 100%; height: auto; display: block; max-width: 60rem; margin: 0 auto; min-width: 34rem; }
+  .mm-link { cursor: pointer; text-decoration: none; }
+  .mm-node rect { transition: opacity .15s ease, filter .15s ease; }
+  .mm-node text { pointer-events: none; }
+  .mm-link:hover .mm-node rect { filter: brightness(1.06); }
+  .mm-edge { transition: opacity .15s ease; }
+
+  .not-this { border: 1px solid var(--hairline); border-left: 4px solid var(--clay); border-radius: var(--radius); background: #fff; padding: 1.1rem 1.3rem; margin-top: 1.2rem; }
+  .not-this h3 { font-size: .95rem; font-weight: 800; margin-bottom: .5rem; }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="eyebrow">Learn with Phoebe · Data</div>
+    <h1>Learn <span class="accent">CDP and CRM Lifecycle</span> with Phoebe</h1>
+    <p class="sub">A customer gets her tea every month, and the web shop writes: "We miss you!" The company knows everything about her, in five different places. How does one customer profile become the right message at the right time? Six sessions go from the profile to the audience, to the email tool, to the journey, and to the honest question at the end: did it help?</p>
+    <div class="stats-row">
+      <div class="stat"><b data-count="6">6</b><span>sessions</span></div>
+      <div class="stat"><b data-count="5">5</b><span>systems, one profile</span></div>
+      <div class="stat"><b data-count="8000">8,000</b><span>constructed customers</span></div>
+      <div class="stat"><b data-count="90">90</b><span>days on the bench</span></div>
+      <div class="stat"><b data-count="45">45</b><span>min per session</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="section">
+    <div class="paths" style="margin-top:0">
+      <h2>The six sessions 🫖 <span style="font-size:.85rem;font-weight:600;color:var(--muted)">· from one profile to one honest page</span></h2>
+      <p class="plede">CDP means customer data platform. CRM means customer relationship management. The case is <strong>Kettle &amp; Co</strong>, a constructed tea company in the UK and Japan. You can follow every session without code. Short Python and SQL parts wait for those who want them.</p>
+    </div>
+
+    <div class="course-grid">
+      <a class="course-card" href="courses/01-one-customer-five-systems.html" style="--diff:#34D399">
+        <span class="cicon">🧩</span>
+        <span class="cnum">Session 1 · foundations</span>
+        <h3>One customer, five systems</h3>
+        <p>Five systems each know a part of one customer. Put the parts together and count how many of 8,000 people get another message.</p>
+        <span class="meta"><span class="pill amber">▶ Start here</span></span>
+      </a>
+      <a class="course-card" href="courses/02-what-a-cdp-does.html" style="--diff:#34D399">
+        <span class="cicon">🧭</span>
+        <span class="cnum">Session 2 · foundations</span>
+        <h3>What a CDP does, and does not</h3>
+        <p>Seven jobs, five kinds of tools. Find the job that nobody does and the job that two tools do, before you talk about a product.</p>
+        <span class="meta"><span class="pill">gaps and doubles</span></span>
+      </a>
+      <a class="course-card" href="courses/03-build-the-audience.html" style="--diff:#FBBF24">
+        <span class="cicon">🎯</span>
+        <span class="cnum">Session 3 · core</span>
+        <h3>Build the audience</h3>
+        <p>From 8,000 people to 2,654 in four rules. Meet the 1,638 who never ordered, and test the list before it goes out.</p>
+        <span class="meta"><span class="pill">a rule, not a list</span></span>
+      </a>
+      <a class="course-card" href="courses/04-sending-it-back-out.html" style="--diff:#FBBF24">
+        <span class="cicon">🔁</span>
+        <span class="cnum">Session 4 · bench night</span>
+        <h3>Sending it back out: reverse ETL</h3>
+        <p>Send the audience to the email tool every night and let 90 days pass. Then remove the contact limit, or let the sync come too late.</p>
+        <span class="meta"><span class="pill amber">★ the bench</span></span>
+      </a>
+      <a class="course-card" href="courses/05-journeys.html" style="--diff:#FB923C">
+        <span class="cicon">🛤️</span>
+        <span class="cnum">Session 5 · applied</span>
+        <h3>Journeys: welcome, repeat, win back</h3>
+        <p>Three journeys with a beginning, a waiting time and an end. Find the best day for the welcome, and see what a journey adds.</p>
+        <span class="meta"><span class="pill">an exit that is always open</span></span>
+      </a>
+      <a class="course-card" href="courses/06-consent-frequency-and-proof.html" style="--diff:#F87171">
+        <span class="cicon">📏</span>
+        <span class="cnum">Session 6 · advanced</span>
+        <h3>Consent, frequency and proof</h3>
+        <p>Were we allowed to write? Was it too often? Did it work? One good plan, measured forty times, with twelve apparent failures.</p>
+        <span class="meta"><span class="pill">one page a month</span></span>
+      </a>
+    </div>
+
+    <div class="diff-legend">
+      <span><i style="background:#34D399"></i>foundations</span>
+      <span><i style="background:#FBBF24"></i>core</span>
+      <span><i style="background:#FB923C"></i>applied</span>
+      <span><i style="background:#F87171"></i>advanced</span>
+    </div>
+  </section>
+
+  <section class="section mm-section">
+    <h2>The knowledge map 🧠</h2>
+    <p class="mm-lede">All six sessions at a glance. Hover over a session to see its ideas. Click any box to open it.</p>
+    <div class="mm-wrap"><div id="mindmap"></div></div>
+  </section>
+
+  <section class="section" id="passport">
+    <div class="paths" style="margin-top:0">
+      <h2>Your passport 🎫</h2>
+      <p class="plede">Clear all three quiz questions in a session and it gets stamped. Six stamps mean that you can read a profile, name the seven jobs, build and test an audience, set a contact limit, end a journey in time and explain what a hold-out group shows. Stamps live in this browser only.</p>
+    </div>
+    <div class="pp-strip"></div>
+  </section>
+
+  <section class="section">
+    <div class="not-this">
+      <h3>What this is not, so you land in the right place 🧭</h3>
+      <div class="tablescroll"><table class="clean">
+        <tr><th>If your question is</th><th>Go here instead</th></tr>
+        <tr><td>How do I decide that two records are the same person?</td><td><a href="https://phoebefu6.github.io/learn-entity-resolution-with-phoebe/">Entity Resolution&nbsp;↗</a></td></tr>
+        <tr><td>Who is about to leave, and what is a customer worth?</td><td><a href="https://phoebefu6.github.io/learn-customer-retention-with-phoebe/">Customer Retention&nbsp;↗</a></td></tr>
+        <tr><td>Which customers are worth a message at all?</td><td><a href="https://phoebefu6.github.io/learn-uplift-modelling-with-phoebe/">Uplift Modelling&nbsp;↗</a></td></tr>
+        <tr><td>How do I write the email, with or without AI?</td><td><a href="https://phoebefu6.github.io/learn-ai-marketing-with-phoebe/courses/b6-email-lifecycle.html">AI Marketing, session b6&nbsp;↗</a></td></tr>
+        <tr><td>How do email, app and paid channels fit together?</td><td><a href="https://phoebefu6.github.io/learn-marketing-analytics-with-phoebe/courses/a3-paid-and-lifecycle-channels.html">Marketing Analytics, session a3&nbsp;↗</a></td></tr>
+        <tr><td>What does the law say about consent and calls?</td><td><a href="https://phoebefu6.github.io/learn-pdpa-dnc-with-phoebe/">PDPA and DNC&nbsp;↗</a> and <a href="https://phoebefu6.github.io/learn-gdpr-with-phoebe/">GDPR&nbsp;↗</a></td></tr>
+        <tr><td><strong>I want one customer profile to lead to the right message, and to know if it helped.</strong></td><td><strong>you are in the right place</strong></td></tr>
+      </table></div>
+      <p style="margin-top:.7rem;font-size:.86rem;color:var(--muted)"><strong>Not covered:</strong> setting up a certain product, prices of products, how to get into the inbox in technical terms, and advertising audiences in depth.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="paths">
+      <h2>Choose your path 🗺️</h2>
+      <p class="plede">Three ways in, depending on what is on your desk.</p>
+      <div class="path"><b>🛒 Somebody wants to buy a CDP</b>
+        <a class="pstep" href="courses/01-one-customer-five-systems.html">1</a><span class="parr">→</span>
+        <a class="pstep" href="courses/02-what-a-cdp-does.html">2</a><span class="parr">→</span>
+        <a class="pstep" href="courses/06-consent-frequency-and-proof.html">6</a>
+        <span style="font-size:.82rem;color:var(--muted)">the problem, the jobs, and how you will know if it helped</span>
+      </div>
+      <div class="path"><b>✉️ I run the messages</b>
+        <a class="pstep" href="courses/03-build-the-audience.html">3</a><span class="parr">→</span>
+        <a class="pstep" href="courses/04-sending-it-back-out.html">4</a><span class="parr">→</span>
+        <a class="pstep" href="courses/05-journeys.html">5</a><span class="parr">→</span>
+        <a class="pstep" href="courses/06-consent-frequency-and-proof.html">6</a>
+        <span style="font-size:.82rem;color:var(--muted)">audience, sync and limit, journeys, proof</span>
+      </div>
+      <div class="path"><b>🎯 The whole way</b>
+        <a class="pstep" href="courses/01-one-customer-five-systems.html">1</a><span class="parr">→</span>
+        <a class="pstep" href="courses/02-what-a-cdp-does.html">2</a><span class="parr">→</span>
+        <a class="pstep" href="courses/03-build-the-audience.html">3</a><span class="parr">→</span>
+        <a class="pstep" href="courses/04-sending-it-back-out.html">4</a><span class="parr">→</span>
+        <a class="pstep" href="courses/05-journeys.html">5</a><span class="parr">→</span>
+        <a class="pstep" href="courses/06-consent-frequency-and-proof.html">6</a>
+        <span style="font-size:.82rem;color:var(--muted)">from five systems to one honest page</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="paths" style="margin-top:0">
+      <h2>What is honest here 🧾</h2>
+      <p class="plede">The counting is real. The customers and the rates are not. Here is which is which.</p>
+    </div>
+    <div class="tablescroll"><table class="clean">
+      <tr><th>Claim</th><th>Status</th></tr>
+      <tr><td>Every count of people, messages and orders</td><td><strong>Really computed.</strong> Your browser runs the rules and the 90 days. A separate Python version gives the same values</td></tr>
+      <tr><td>Kettle &amp; Co and its 8,000 customers</td><td><strong>Constructed.</strong> No real person is in the data</td></tr>
+      <tr><td>How strongly a message works, and how fast people get tired</td><td><strong>Assumed.</strong> You can change four of the rates on the bench. The full list is in session 4</td></tr>
+      <tr><td>"No contact limit brings no extra orders"</td><td><strong>True in this model only.</strong> With another assumption about tiredness, more messages do sell more. Session 4 shows both</td></tr>
+      <tr><td>What the products do</td><td><strong>From the documents of the vendors,</strong> read in December 2026. We did not test the products</td></tr>
+      <tr><td>How many emails are right</td><td><strong>Contested.</strong> Session 6 shows two studies of two firms. One was read in part, the other only as a summary</td></tr>
+      <tr><td>Consent rules</td><td><strong>Links and short summaries,</strong> not legal advice</td></tr>
+    </table></div>
+  </section>
+
+  <footer class="pagefoot">
+    <span>learn-cdp-crm-lifecycle-with-phoebe · by Phoebe Fu &nbsp;·&nbsp; 📚 <a href="https://phoebefu6.github.io/learn-with-phoebe/">Learn with Phoebe ↗</a></span>
+    <span>Neighbours on the shelf: <a href="https://phoebefu6.github.io/learn-uplift-modelling-with-phoebe/">Uplift Modelling&nbsp;↗</a> &nbsp;·&nbsp; <a href="https://phoebefu6.github.io/learn-customer-retention-with-phoebe/">Customer Retention&nbsp;↗</a> &nbsp;·&nbsp; <a href="https://phoebefu6.github.io/learn-entity-resolution-with-phoebe/">Entity Resolution&nbsp;↗</a></span>
+  </footer>
+
+</main>
+
+<script>
+window.MINDMAP_DATA = {
+  title: "CDP and\nLifecycle",
+  centerColor: "#02465E",
+  sessions: [
+    { label: "One customer,\nfive systems", href: "courses/01-one-customer-five-systems.html", color: "#34D399",
+      concepts: [
+        { label: "Everybody is right", href: "courses/01-one-customer-five-systems.html" },
+        { label: "Four kinds of facts", href: "courses/01-one-customer-five-systems.html" },
+        { label: "Permission in the profile", href: "courses/01-one-customer-five-systems.html" } ] },
+    { label: "What a CDP does,\nand does not", href: "courses/02-what-a-cdp-does.html", color: "#34D399",
+      concepts: [
+        { label: "Seven jobs", href: "courses/02-what-a-cdp-does.html" },
+        { label: "Gap or double", href: "courses/02-what-a-cdp-does.html" },
+        { label: "What you cannot buy", href: "courses/02-what-a-cdp-does.html" } ] },
+    { label: "Build the\naudience", href: "courses/03-build-the-audience.html", color: "#FBBF24",
+      concepts: [
+        { label: "Rule, not list", href: "courses/03-build-the-audience.html" },
+        { label: "No date is not old", href: "courses/03-build-the-audience.html" },
+        { label: "Three checks", href: "courses/03-build-the-audience.html" } ] },
+    { label: "Sending it\nback out", href: "courses/04-sending-it-back-out.html", color: "#FBBF24",
+      concepts: [
+        { label: "Add, update, remove", href: "courses/04-sending-it-back-out.html" },
+        { label: "Limit for all teams", href: "courses/04-sending-it-back-out.html" },
+        { label: "Hold-out group", href: "courses/04-sending-it-back-out.html" } ] },
+    { label: "Journeys", href: "courses/05-journeys.html", color: "#FB923C",
+      concepts: [
+        { label: "Three places on a road", href: "courses/05-journeys.html" },
+        { label: "The exit stays open", href: "courses/05-journeys.html" },
+        { label: "What a journey adds", href: "courses/05-journeys.html" } ] },
+    { label: "Consent, frequency\nand proof", href: "courses/06-consent-frequency-and-proof.html", color: "#F87171",
+      concepts: [
+        { label: "Yes, stop, channel", href: "courses/06-consent-frequency-and-proof.html" },
+        { label: "Two studies", href: "courses/06-consent-frequency-and-proof.html" },
+        { label: "Forty quarters", href: "courses/06-consent-frequency-and-proof.html" } ] }
+  ]
+};
+</script>
+<script src="assets/mindmap.js?v=1"></script>
+<script src="assets/app.js?v=1"></script>
+</body>
+</html>

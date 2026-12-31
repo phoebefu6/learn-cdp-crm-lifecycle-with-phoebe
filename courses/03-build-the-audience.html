@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- social:start -->
+<meta name="description" content="Session 3 of 6. An audience is a rule, not a list of names. Build one over 8,000 constructed customers, watch 1,638 people without an order date fall through, and test the result before anybody presses send.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Learn with Phoebe">
+<meta property="og:title" content="Build the audience - learn cdp and crm lifecycle with phoebe">
+<meta property="og:description" content="Session 3 of 6. From 8,000 customers to 2,654 in four rules, and one word that adds 1,128 people who never bought.">
+<meta property="og:url" content="https://phoebefu6.github.io/learn-cdp-crm-lifecycle-with-phoebe/courses/03-build-the-audience.html">
+<meta property="og:image" content="https://phoebefu6.github.io/learn-cdp-crm-lifecycle-with-phoebe/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Build the audience - learn cdp and crm lifecycle with phoebe">
+<meta name="twitter:description" content="Session 3 of 6. Four rules, 8,000 customers, and one trap.">
+<meta name="twitter:image" content="https://phoebefu6.github.io/learn-cdp-crm-lifecycle-with-phoebe/assets/og-cover.png">
+<!-- social:end -->
+<title>Session 3 · Build the audience - learn cdp and crm lifecycle with phoebe</title>
+<link rel="stylesheet" href="../assets/style.css?v=1">
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="wrap">
+    <span class="crumb"><a href="../index.html">learn-cdp-crm-lifecycle-with-phoebe</a> / Session 3 of 6</span>
+    <button class="btn" id="toggle-all" type="button">Expand all</button>
+    <button class="btn primary" id="zoom-toggle" type="button">Projector zoom: off</button>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="eyebrow">Learn CDP and CRM Lifecycle with Phoebe · Session 3 of 6</div>
+    <h1>Build the <span class="accent">audience</span></h1>
+    <p class="sub">The marketing lead asks for "everybody who is due for more tea". It sounds like one rule. It is four, and each word in it can go wrong. Tonight you build the audience, count every step and test it before it goes out.</p>
+    <div class="chip-row">
+      <span class="chip level">🟡 Core</span>
+      <span class="chip audience">CRM and marketing people</span>
+      <span class="chip audience">Analysts who build the lists</span>
+      <span class="chip time">45 min</span>
+    </div>
+    <div class="agenda">
+      <span class="a1" style="flex:1">0-3 · Welcome</span>
+      <span class="a2" style="flex:4">3-18 · Rules, missing dates, freshness</span>
+      <span class="a3" style="flex:5">18-40 · Build-along: build and test</span>
+      <span class="a4" style="flex:1">40-45 · Q&amp;A</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="section" id="intro">
+    <div class="section-kicker">
+      <span class="klabel">Part 0</span>
+      <h2>Where we start</h2>
+    </div>
+    <p class="lede">The profile table of Kettle &amp; Co has 8,000 constructed customers. For each one it holds the days since the last order, the number of orders, the region, the subscription, open complaints and permission. You choose from it.</p>
+
+    <div class="legend">
+      <span class="pill">🎫 Clear all three quiz questions to stamp your passport</span>
+      <span class="pill">Live = presented in the 45 minutes</span>
+      <span class="pill">Self-study = the full depth, after class</span>
+      <span class="pill">★ Build-along = do it yourself</span>
+    </div>
+
+    <div class="callout win">
+      <p><strong>★ What you walk out with tonight.</strong> You can turn a wish into rules and show how many people each rule removes. You can find the people that a rule silently forgets. And you have three checks to run before every send.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-1">
+    <div class="section-kicker">
+      <span class="klabel">Part 1 · covers from a wish to a count</span>
+      <h2>A rule, not a list</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">"Due for more tea" becomes four rules: the last order was at least 35 days ago, no active subscription, no open complaint, and permission for email. An audience is this rule. The list of names is only its result today.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 402" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Five steps from 8,000 people to an audience of 2,654. Last order at least 35 days ago leaves 4,676. No active subscription leaves 4,002. No open complaint leaves 3,880. Said yes to email and did not leave the list leaves 2,654.">
+        <defs>
+          <filter id="s3aSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="14" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <pattern id="s3aHc" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(-38)"><line x1="0" y1="0" x2="0" y2="7" stroke="#0479A4" stroke-width="1" opacity=".5"/></pattern>
+          <marker id="s3aAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#142024" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .s3aL { font: 600 12px Inter, sans-serif; fill: #142024; }
+          .s3aS { font: 400 11px Inter, sans-serif; fill: #4D5F66; }
+          .s3aV { font: 800 18px Inter, sans-serif; fill: #02465E; }
+          .s3aT { font: 800 18px Inter, sans-serif; fill: #142024; }
+          .s3aN { font: 400 12px Inter, sans-serif; fill: #4D5F66; }
+        </style>
+        <g filter="url(#s3aSk)" fill="none" stroke="#142024" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="262" y="30" width="500" height="40" rx="4" transform="rotate(0.2 512 50)" fill="#F0F9FC" stroke="#02465E" stroke-width="2"/>
+          <path d="M512 73 L512 88" fill="none" stroke="#142024" stroke-width="1.6" marker-end="url(#s3aAr)"/>
+          <rect x="365.875" y="92" width="292.25" height="40" rx="4" transform="rotate(-0.2 512 112)" fill="#B3DFEF" stroke="#02465E" stroke-width="2"/>
+          <path d="M512 135 L512 150" fill="none" stroke="#142024" stroke-width="1.6" marker-end="url(#s3aAr)"/>
+          <rect x="386.938" y="154" width="250.125" height="40" rx="4" transform="rotate(0.2 512 174)" fill="#B3DFEF" stroke="#02465E" stroke-width="2"/>
+          <path d="M512 197 L512 212" fill="none" stroke="#142024" stroke-width="1.6" marker-end="url(#s3aAr)"/>
+          <rect x="390.75" y="216" width="242.5" height="40" rx="4" transform="rotate(-0.2 512 236)" fill="#B3DFEF" stroke="#02465E" stroke-width="2"/>
+          <path d="M512 259 L512 274" fill="none" stroke="#142024" stroke-width="1.6" marker-end="url(#s3aAr)"/>
+          <rect x="429.062" y="278" width="165.875" height="40" rx="4" transform="rotate(0.2 512 298)" fill="#EC8DA5" stroke="#6D0922" stroke-width="2"/>
+        </g>
+        <text class="s3aV" x="512" y="57" text-anchor="middle">8,000</text>
+        <text class="s3aL" x="24" y="55">everybody in the profile table</text>
+        <text class="s3aV" x="512" y="119" text-anchor="middle">4,676</text>
+        <text class="s3aL" x="24" y="117">last order at least 35 days ago</text>
+        <text class="s3aS" x="862" y="117" text-anchor="end">3,324 removed</text>
+        <text class="s3aV" x="512" y="181" text-anchor="middle">4,002</text>
+        <text class="s3aL" x="24" y="179">no active subscription</text>
+        <text class="s3aS" x="862" y="179" text-anchor="end">674 removed</text>
+        <text class="s3aV" x="512" y="243" text-anchor="middle">3,880</text>
+        <text class="s3aL" x="24" y="241">no open complaint</text>
+        <text class="s3aS" x="862" y="241" text-anchor="end">122 removed</text>
+        <text class="s3aT" x="512" y="305" text-anchor="middle">2,654</text>
+        <text class="s3aL" x="24" y="303">said yes, and did not leave the list</text>
+        <text class="s3aS" x="862" y="303" text-anchor="end">1,226 removed</text>
+        <text class="s3aN" x="440" y="358" text-anchor="middle">8,000 constructed customers of Kettle &amp; Co, counted on day 0.</text>
+        <text class="s3aN" x="440" y="380" text-anchor="middle">In another order the steps in the middle change. The last number stays the same.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - an audience is what is left after every rule has had its turn</figcaption>
+    </figure>
+
+    <details class="card" open>
+      <summary><span class="mode live">Live</span>Why keep the rule and not the list?<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+<p>A list is a photograph. Tomorrow some people have ordered and others have said stop. If nobody orders tonight, 19 more people will cross the line of 35 days tomorrow and join this audience. Save the rule, run it again, and the list follows the customers.</p>
+        <p>The products use the same idea. In Segment you build an audience from events and from values that are calculated for each profile. In Hightouch you add conditions over your warehouse tables.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>Show the steps, not only the end<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+<p>Four rules take 8,000 people down to 2,654. Print the number after every rule. If one step removes nearly everybody or nobody, look at it first. Here the last rule, permission, removes 1,226 people. That number is not lost business. These people did not ask for your email.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Where does 35 days come from?<span class="mini">2 min read</span><span class="caret">▶</span></summary>
+      <div class="body">
+<p>We chose it. A better way is to look at your own orders: how many days pass between one order and the next for most customers? How to read that curve is taught in <a href="https://phoebefu6.github.io/learn-customer-retention-with-phoebe/courses/a5-survival-analysis.html">Customer Retention, survival analysis&nbsp;↗</a>. For groups by recency, frequency and money see <a href="https://phoebefu6.github.io/learn-rfm-modeling-with-phoebe/courses/05-from-segment-to-action.html">RFM Modeling, from segment to action&nbsp;↗</a>.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="section" id="bench">
+    <div class="section-kicker">
+      <span class="klabel">Try it</span>
+      <h2>Build your own audience</h2>
+      <span class="tag demo">★ used in the build-along</span>
+    </div>
+    <p class="lede">Change one rule and read the steps. Then tick "never ordered" and look at the last line.</p>
+
+    <div id="cdc-audience"></div>
+  </section>
+
+  <section class="section" id="part-2">
+    <div class="section-kicker">
+      <span class="klabel">Part 2 · covers missing dates, brackets and the word not</span>
+      <h2>The people a rule forgets</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">1,638 of the 8,000 customers signed up but never ordered. They have no last order date. So what should "at least 35 days ago" do with them? The computer will decide something, whether you noticed or not.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 372" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four customers on a time line of days since the last order, with a line at 35 days. Priya at 48 is inside. Lena at 20 is outside. Omar at 34 is outside today and inside tomorrow. Ines has never ordered: she has no point on the line at all, so the rule cannot place her.">
+        <defs>
+          <filter id="s3bSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="21" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <pattern id="s3bHc" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(-38)"><line x1="0" y1="0" x2="0" y2="7" stroke="#0479A4" stroke-width="1" opacity=".5"/></pattern>
+          <marker id="s3bAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#142024" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .s3bH { font: 800 12px Inter, sans-serif; fill: #142024; }
+          .s3bL { font: 600 12px Inter, sans-serif; fill: #142024; }
+          .s3bS { font: 400 11px Inter, sans-serif; fill: #4D5F66; }
+          .s3bB { font: 800 11px Inter, sans-serif; fill: #6D0922; }
+          .s3bA { font: 700 11px Inter, sans-serif; fill: #02465E; }
+          .s3bN { font: 400 12px Inter, sans-serif; fill: #4D5F66; }
+          .s3bR { font: 700 11px Inter, sans-serif; fill: #991B1B; }
+        </style>
+        <g filter="url(#s3bSk)" fill="none" stroke="#142024" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M120 290 L850 290" fill="none" stroke="#142024" stroke-width="2.2" marker-end="url(#s3bAr)"/>
+          <rect x="371" y="40" width="455" height="240" rx="4" fill="url(#s3bHc)" stroke="#B3DFEF" stroke-width="1.4"/>
+          <path d="M371.0 30 L371.0 300" fill="none" stroke="#6D0922" stroke-width="2.6"/>
+          <path d="M140.0 76 L456.79999999999995 76" fill="none" stroke="#0479A4" stroke-width="1.6" stroke-dasharray="5 5"/>
+          <circle cx="456.8" cy="76" r="10" fill="#B3DFEF" stroke="#02465E" stroke-width="2.2"/>
+          <path d="M140.0 126 L272.0 126" fill="none" stroke="#0479A4" stroke-width="1.6" stroke-dasharray="5 5"/>
+          <circle cx="272" cy="126" r="10" fill="#B3DFEF" stroke="#02465E" stroke-width="2.2"/>
+          <path d="M140.0 176 L364.4 176" fill="none" stroke="#0479A4" stroke-width="1.6" stroke-dasharray="5 5"/>
+          <circle cx="364.4" cy="176" r="10" fill="#EC8DA5" stroke="#6D0922" stroke-width="2.2"/>
+          <rect x="472.8" y="62" width="108" height="28" rx="4" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
+          <rect x="386.4" y="162" width="246" height="28" rx="4" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
+          <rect x="134" y="212" width="196" height="32" rx="6" transform="rotate(-0.6 232 228)" fill="#FEF2F2" stroke="#991B1B" stroke-width="2"/>
+        </g>
+        <text class="s3bH" x="24" y="80">Priya</text>
+        <text class="s3bH" x="24" y="130">Lena</text>
+        <text class="s3bH" x="24" y="180">Omar</text>
+        <text class="s3bL" x="478.8" y="81">48 days: inside</text>
+        <text class="s3bL" x="290" y="131">20: outside</text>
+        <text class="s3bL" x="392.4" y="181">34 days: outside today, inside tomorrow</text>
+        <text class="s3bH" x="24" y="230">Ines</text>
+        <text class="s3bR" x="232" y="232" text-anchor="middle">never ordered: no number</text>
+        <text class="s3bS" x="140" y="312" text-anchor="middle">0</text>
+        <text class="s3bS" x="371" y="312" text-anchor="middle">35</text>
+        <text class="s3bS" x="536" y="312" text-anchor="middle">60</text>
+        <text class="s3bS" x="734" y="312" text-anchor="middle">90</text>
+        <text class="s3bA" x="500" y="334" text-anchor="middle">DAYS SINCE THE LAST ORDER</text>
+        <text class="s3bB" x="379" y="50">rule: 35 or more</text>
+        <text class="s3bN" x="440" y="360" text-anchor="middle">Four constructed customers. Decide on purpose what happens to Ines.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - a person without a date is not old or new, she is not on the line</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>No date is not a long time<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+<p>In most databases a missing date fails the comparison, so these people drop out. In some tools and scripts somebody replaces the missing value with a very large number. Then all of them come in. With our rule the audience grows from 2,654 to 3,782. That is 1,128 people who read "time to reorder?" and have never ordered anything.</p>
+        <p>Neither way is always right. Write a sentence: "People who never ordered are not in this audience. They get their own."</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>Brackets change who gets the message<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+<p>"Tokyo or the rest of Japan, and said yes" can be read in two ways. SQL binds <code>AND</code> more tightly than <code>OR</code>. Without brackets, people in Tokyo come in even if they never said yes. You will see it happen in step 3 of the build-along.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Two more classics<span class="mini">2 min read</span><span class="caret">▶</span></summary>
+      <div class="body">
+<p><strong>Time zones.</strong> London and Tokyo are nine hours apart in winter and eight in summer. "Ordered yesterday" needs a place. <strong>Test accounts.</strong> Your colleagues order tea too, with strange patterns. Leave them out with a rule, not by hand.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p>The Segment documentation gives a warning that fits here. A time rule needs a complete date stamp in a fixed format. If a part is missing, such as the final letter for the time zone, the audience is not processed in real time. The rule looks right. The data has a small hole.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-3">
+    <div class="section-kicker">
+      <span class="klabel">Part 3 · covers how old the list is, and three checks</span>
+      <h2>Fresh enough, and tested</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">A right rule on an old table gives a wrong list. How often must it run? As often as the message can become embarrassing.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 334" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="How fresh each fact is when the audience runs. On day 0 the audience is built with Omar and Priya in it. Priya orders on day 1. A nightly run removes her on day 2. A weekly run keeps her until day 7, and she gets a reminder on day 4 although she has just ordered.">
+        <defs>
+          <filter id="s3cSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="27" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <pattern id="s3cHc" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(-38)"><line x1="0" y1="0" x2="0" y2="7" stroke="#0479A4" stroke-width="1" opacity=".5"/></pattern>
+          <marker id="s3cAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#142024" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .s3cH { font: 800 12px Inter, sans-serif; fill: #142024; }
+          .s3cL { font: 600 12px Inter, sans-serif; fill: #142024; }
+          .s3cS { font: 400 11px Inter, sans-serif; fill: #4D5F66; }
+          .s3cB { font: 800 11px Inter, sans-serif; fill: #6D0922; }
+          .s3cN { font: 400 12px Inter, sans-serif; fill: #4D5F66; }
+          .s3cR { font: 700 11px Inter, sans-serif; fill: #991B1B; }
+        </style>
+        <g filter="url(#s3cSk)" fill="none" stroke="#142024" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M170 60 L808 60" fill="none" stroke="#142024" stroke-width="1.6"/>
+          <rect x="176" y="88" width="172" height="42" rx="6" transform="rotate(0.3 262 109)" fill="#B3DFEF" stroke="#02465E" stroke-width="2"/>
+          <rect x="176" y="198" width="592" height="42" rx="6" transform="rotate(-0.2 472 219)" fill="#FCEBEF" stroke="#6D0922" stroke-width="2"/>
+          <path d="M274 66 L274 84" fill="none" stroke="#142024" stroke-width="2.2" marker-end="url(#s3cAr)"/>
+          <path d="M526 266 L526 246" fill="none" stroke="#991B1B" stroke-width="2.4"/>
+          <circle cx="526" cy="219" r="9" fill="#FFFFFF" stroke="#991B1B" stroke-width="2.4"/>
+        </g>
+        <text class="s3cS" x="190" y="48" text-anchor="middle">day 0</text>
+        <text class="s3cS" x="274" y="48" text-anchor="middle">day 1</text>
+        <text class="s3cS" x="358" y="48" text-anchor="middle">day 2</text>
+        <text class="s3cS" x="442" y="48" text-anchor="middle">day 3</text>
+        <text class="s3cS" x="526" y="48" text-anchor="middle">day 4</text>
+        <text class="s3cS" x="610" y="48" text-anchor="middle">day 5</text>
+        <text class="s3cS" x="694" y="48" text-anchor="middle">day 6</text>
+        <text class="s3cS" x="778" y="48" text-anchor="middle">day 7</text>
+        <text class="s3cH" x="24" y="104">Audience runs</text>
+        <text class="s3cH" x="24" y="121">every night</text>
+        <text class="s3cH" x="24" y="214">Audience runs</text>
+        <text class="s3cH" x="24" y="231">every week</text>
+        <text class="s3cL" x="270" y="114" text-anchor="middle">Priya is on the list</text>
+        <text class="s3cL" x="376" y="114">she ordered on day 1, so she is off the list</text>
+        <text class="s3cL" x="338" y="224" text-anchor="middle">Priya is still on the list</text>
+        <text class="s3cB" x="290" y="78">orders</text>
+        <text class="s3cR" x="526" y="284" text-anchor="middle">"Time to reorder?" goes out on day 4</text>
+        <text class="s3cN" x="440" y="318" text-anchor="middle">A run once a night or once a week is a decision. Session 4 measures what a slow one does.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - the rule was right, the list was old</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>Real time, every night or every week?<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+<p>Some products update an audience as events arrive. Others calculate it on a schedule. Both exist in Segment, and Hightouch describes the same two kinds for sending. Real time costs more care and often more money.</p>
+        <p>Choose per message. "Your basket is waiting" needs minutes. "Time to reorder?" is fine with one run a night. A newsletter can live with a slower list, but never with a slow stop.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>Three checks before every send<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+<p><strong>Permission:</strong> how many people in the list did not say yes? The answer must be zero. <strong>Size:</strong> is it close to last time? Half or double needs a reason. <strong>Five names:</strong> open five profiles and read them. Would you send this message to this person?</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Audiences overlap<span class="mini">2 min read</span><span class="caret">▶</span></summary>
+      <div class="body">
+<p>One person can be in "due", in "Tokyo" and in "bought a teapot" on the same day. Each audience is right, and together they send three messages. So the limit on messages cannot live inside one audience. Session 4 puts it above all of them.</p>
+        <p>Who in the audience is worth a message at all is a question for <a href="https://phoebefu6.github.io/learn-uplift-modelling-with-phoebe/">Uplift Modelling&nbsp;↗</a>.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="section" id="demo-1">
+    <div class="section-kicker">
+      <span class="klabel">Build-along</span>
+      <h2>Write the rule, then try to break it</h2>
+      <span class="tag demo">★ 22 min · everyone builds</span>
+    </div>
+    <p class="lede">You need Python 3. SQLite comes with it. Eight people are enough to see every trap.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three ways to write the same wish in SQL, tested on eight people. Days at least 35: 4 people. Not younger than 35: the same 4. Treat no date as very long ago: 6 people, two of whom have never ordered.">
+        <defs>
+          <filter id="s3dSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="33" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <pattern id="s3dHc" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(-38)"><line x1="0" y1="0" x2="0" y2="7" stroke="#0479A4" stroke-width="1" opacity=".5"/></pattern>
+          <marker id="s3dAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#142024" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .s3dL { font: 600 12px Inter, sans-serif; fill: #142024; }
+          .s3dS { font: 400 11px Inter, sans-serif; fill: #4D5F66; }
+          .s3dB { font: 800 11px Inter, sans-serif; fill: #6D0922; }
+          .s3dA { font: 700 11px Inter, sans-serif; fill: #02465E; }
+          .s3dN { font: 400 12px Inter, sans-serif; fill: #4D5F66; }
+          .s3dM { font: 400 11.5px ui-monospace, Menlo, monospace; fill: #142024; }
+        </style>
+        <g filter="url(#s3dSk)" fill="none" stroke="#142024" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="24" y="48" width="270" height="44" rx="5" transform="rotate(-0.3 159 70)" fill="#F0F9FC" stroke="#02465E" stroke-width="1.8"/>
+          <path d="M298 70 L338 70" fill="none" stroke="#142024" stroke-width="1.6" marker-end="url(#s3dAr)"/>
+          <circle cx="368" cy="70" r="17" fill="#B3DFEF" stroke="#02465E" stroke-width="2"/>
+          <circle cx="418" cy="70" r="17" fill="#B3DFEF" stroke="#02465E" stroke-width="2"/>
+          <circle cx="468" cy="70" r="17" fill="#B3DFEF" stroke="#02465E" stroke-width="2"/>
+          <circle cx="518" cy="70" r="17" fill="#B3DFEF" stroke="#02465E" stroke-width="2"/>
+          <rect x="24" y="118" width="270" height="44" rx="5" transform="rotate(0.3 159 140)" fill="#F0F9FC" stroke="#02465E" stroke-width="1.8"/>
+          <path d="M298 140 L338 140" fill="none" stroke="#142024" stroke-width="1.6" marker-end="url(#s3dAr)"/>
+          <circle cx="368" cy="140" r="17" fill="#B3DFEF" stroke="#02465E" stroke-width="2"/>
+          <circle cx="418" cy="140" r="17" fill="#B3DFEF" stroke="#02465E" stroke-width="2"/>
+          <circle cx="468" cy="140" r="17" fill="#B3DFEF" stroke="#02465E" stroke-width="2"/>
+          <circle cx="518" cy="140" r="17" fill="#B3DFEF" stroke="#02465E" stroke-width="2"/>
+          <rect x="24" y="188" width="270" height="44" rx="5" transform="rotate(-0.2 159 210)" fill="#F0F9FC" stroke="#02465E" stroke-width="1.8"/>
+          <path d="M298 210 L338 210" fill="none" stroke="#142024" stroke-width="1.6" marker-end="url(#s3dAr)"/>
+          <circle cx="368" cy="210" r="17" fill="#B3DFEF" stroke="#02465E" stroke-width="2"/>
+          <circle cx="418" cy="210" r="17" fill="#B3DFEF" stroke="#02465E" stroke-width="2"/>
+          <circle cx="468" cy="210" r="17" fill="#B3DFEF" stroke="#02465E" stroke-width="2"/>
+          <circle cx="518" cy="210" r="17" fill="#B3DFEF" stroke="#02465E" stroke-width="2"/>
+          <circle cx="568" cy="210" r="17" fill="#EC8DA5" stroke="#6D0922" stroke-width="2"/>
+          <circle cx="618" cy="210" r="17" fill="#EC8DA5" stroke="#6D0922" stroke-width="2"/>
+        </g>
+        <text class="s3dM" x="40" y="75">days &gt;= 35</text>
+        <text class="s3dL" x="368" y="74" text-anchor="middle">48</text>
+        <text class="s3dL" x="418" y="74" text-anchor="middle">71</text>
+        <text class="s3dL" x="468" y="74" text-anchor="middle">90</text>
+        <text class="s3dL" x="518" y="74" text-anchor="middle">140</text>
+        <text class="s3dL" x="700" y="68">4 people</text>
+        <text class="s3dS" x="700" y="85">all have ordered</text>
+        <text class="s3dM" x="40" y="145">NOT days &lt; 35</text>
+        <text class="s3dL" x="368" y="144" text-anchor="middle">48</text>
+        <text class="s3dL" x="418" y="144" text-anchor="middle">71</text>
+        <text class="s3dL" x="468" y="144" text-anchor="middle">90</text>
+        <text class="s3dL" x="518" y="144" text-anchor="middle">140</text>
+        <text class="s3dL" x="700" y="138">4 people</text>
+        <text class="s3dS" x="700" y="155">all have ordered</text>
+        <text class="s3dM" x="40" y="215">COALESCE(days, 9999) &gt;= 35</text>
+        <text class="s3dL" x="368" y="214" text-anchor="middle">48</text>
+        <text class="s3dL" x="418" y="214" text-anchor="middle">71</text>
+        <text class="s3dL" x="468" y="214" text-anchor="middle">90</text>
+        <text class="s3dL" x="518" y="214" text-anchor="middle">140</text>
+        <text class="s3dB" x="568" y="214" text-anchor="middle">none</text>
+        <text class="s3dB" x="618" y="214" text-anchor="middle">none</text>
+        <text class="s3dL" x="700" y="208">6 people</text>
+        <text class="s3dB" x="700" y="225">2 never ordered</text>
+        <text class="s3dA" x="24" y="32">THE CONDITION</text>
+        <text class="s3dA" x="350" y="32">WHO COMES THROUGH, WITH DAYS SINCE THE LAST ORDER</text>
+        <text class="s3dN" x="440" y="282" text-anchor="middle">Eight constructed people. In SQL, a comparison with a missing value is neither true nor false.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - the last version reads almost the same and adds people who never bought</figcaption>
+    </figure>
+
+    <div class="steps">
+      <div class="step">
+        <p><strong>Rebuild the audience in the widget.</strong> Press reset and read the five numbers aloud. Then set "at most" to 90 days: 989 people. Then choose Tokyo without an upper limit: 567.</p>
+      </div>
+      <div class="step">
+        <p><strong>Ask eight people.</strong> Three conditions that sound alike. Guess who comes through, then run it.</p>
+        <div class="prompt-box good"><span class="label">★ Step 2 · the missing date</span>import sqlite3
+db = sqlite3.connect(":memory:")
+db.execute("CREATE TABLE people (name, region, days, subscribed, said_yes)")   # days = NULL: never ordered
+db.executemany("INSERT INTO people VALUES (?,?,?,?,?)", [
+    ("Priya", "Rest of UK", 48, 0, 1), ("Lena", "London", 20, 0, 1), ("Omar", "Tokyo", 34, 0, 1),
+    ("Ines", "London", None, 0, 1), ("Mara", "London", 71, 1, 1), ("Kenji", "Tokyo", 140, 0, 1),
+    ("Dana", "Tokyo", 90, 0, 0), ("Hugo", "Rest of Japan", None, 0, 1)])
+
+def ask(title, where):
+    names = [r[0] for r in db.execute("SELECT name FROM people WHERE " + where + " ORDER BY name")]
+    print(f"{title:22} {len(names)}  {', '.join(names)}")
+
+ask("35 days or more", "days &gt;= 35")
+ask("not under 35", "NOT days &lt; 35")
+ask("no date = long ago", "COALESCE(days, 9999) &gt;= 35")</div>
+        <div class="prompt-box"><span class="label">What it prints</span>35 days or more        4  Dana, Kenji, Mara, Priya
+not under 35           4  Dana, Kenji, Mara, Priya
+no date = long ago     6  Dana, Hugo, Ines, Kenji, Mara, Priya</div>
+      </div>
+      <div class="step">
+        <p><strong>Forget the brackets.</strong> Add two lines. One person changes. Who, and why does it matter?</p>
+        <div class="prompt-box good"><span class="label">★ Step 3 · or, and</span>ask("Japan, without ( )", "region = 'Tokyo' OR region = 'Rest of Japan' AND said_yes = 1")
+ask("Japan, with ( )", "(region = 'Tokyo' OR region = 'Rest of Japan') AND said_yes = 1")</div>
+        <div class="prompt-box"><span class="label">What the two lines print</span>Japan, without ( )     4  Dana, Hugo, Kenji, Omar
+Japan, with ( )        3  Hugo, Kenji, Omar</div>
+      </div>
+      <div class="step">
+        <p><strong>Test the final rule.</strong> A check looks for people who must not be there. It should find nobody.</p>
+        <div class="prompt-box good"><span class="label">★ Step 4 · three checks</span>RULE = "days &gt;= 35 AND subscribed = 0 AND said_yes = 1"
+ask("the audience", RULE)
+checks = {
+    "nobody without a yes": "said_yes = 0",
+    "nobody who never ordered": "days IS NULL",
+    "no active subscription": "subscribed = 1",
+}
+for text, bad in checks.items():
+    n = db.execute(f"SELECT COUNT(*) FROM people WHERE ({RULE}) AND ({bad})").fetchone()[0]
+    print(f"  {text:26} {'ok' if n == 0 else str(n) + ' to look at'}")</div>
+        <div class="prompt-box"><span class="label">What it prints</span>the audience           2  Kenji, Priya
+  nobody without a yes       ok
+  nobody who never ordered   ok
+  no active subscription     ok</div>
+      </div>
+      <div class="step">
+        <p><strong>Now break it.</strong> Take <code>said_yes = 1</code> out of the rule and run the checks again. One of them has to complain. A check that never complains is decoration.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="exercise">
+    <div class="section-kicker">
+      <span class="klabel">Homework</span>
+      <h2>Before session 4</h2>
+      <span class="tag exercise">35 min</span>
+    </div>
+    <ol>
+      <li><strong>Take one wish</strong> from your marketing team, such as "our best customers". Turn it into rules, and count after each one.</li>
+      <li><strong>Find your missing dates.</strong> How many customers have no last order, no region or no sign-up date?</li>
+      <li><strong>Write the sentence</strong> for them: in, out, or in an audience of their own.</li>
+      <li><strong>Ask how old the list is</strong> that went out last week. Who knows the answer?</li>
+    </ol>
+  </section>
+
+  <section class="section" id="quiz">
+    <div class="section-kicker">
+      <span class="klabel">Check yourself</span>
+      <h2>Three questions</h2>
+    </div>
+    <p>Clear all three and session 3 gets stamped in your passport.</p>
+
+    <div class="quiz-q" data-answer="1">
+      <p class="qtext">1 · A customer has never ordered. What does the rule "last order at least 35 days ago" do in most databases?</p>
+      <button class="qopt" type="button">A · It includes her, because it is long ago</button>
+      <button class="qopt" type="button">B · It leaves her out, because a comparison with a missing value is not true</button>
+      <button class="qopt" type="button">C · It stops with an error</button>
+      <button class="qopt" type="button">D · It uses the sign-up date</button>
+      <p class="qwhy">She drops out without a message. If somebody replaces the missing value with a large number, she comes in.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="0">
+      <p class="qtext">2 · You change the order of the rules. What stays the same?</p>
+      <button class="qopt" type="button">A · The final number of people</button>
+      <button class="qopt" type="button">B · The number after each step</button>
+      <button class="qopt" type="button">C · The number removed by each rule</button>
+      <button class="qopt" type="button">D · Nothing</button>
+      <p class="qwhy">Every rule must be true in the end, so the order does not matter for the result. The steps in between do change.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="3">
+      <p class="qtext">3 · Which list must be the freshest?</p>
+      <button class="qopt" type="button">A · Newsletter readers</button>
+      <button class="qopt" type="button">B · Customers in Tokyo</button>
+      <button class="qopt" type="button">C · People with three orders</button>
+      <button class="qopt" type="button">D · People who said stop</button>
+      <p class="qwhy">A slow list can send a boring message. A slow stop sends one that is not allowed.</p>
+    </div>
+
+    <p class="quiz-score"></p>
+  </section>
+
+  <section class="section" id="official">
+    <div class="section-kicker">
+      <span class="klabel">Sources covered</span>
+      <h2>What this session teaches, and where it came from</h2>
+    </div>
+    <div class="covered">
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">All counts from the 8,000 customers</span><span class="note">Computed in your browser. A separate Python version gives the same values</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">The output of the SQL examples</span><span class="note">Run in SQLite with Python when this page was written</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Audiences built from events and calculated values, date formats, real time and batch</span><span class="note"><a href="https://www.twilio.com/docs/segment/engage/audiences">Segment docs, audiences&nbsp;↗</a></span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Audiences over warehouse tables, scheduled and real-time sending</span><span class="note"><a href="https://docs.hightouch.com/customer-studio/overview">Hightouch docs, Customer Studio&nbsp;↗</a> and <a href="https://docs.hightouch.com/syncs/overview">syncs&nbsp;↗</a>. We read parts of the long pages</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">The rule of 35 days, the customers</span><span class="note">Constructed. Find your own number of days</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">Three checks before a send</span><span class="note">A working habit, not a standard</span></div>
+    </div>
+  </section>
+
+  <section class="cheat" id="cheatsheet">
+    <h3>Session 3 cheat sheet <span>· pin this</span></h3>
+    <div class="grid-2">
+      <div class="cheat-item"><b>Rule, not list</b><span>Save the rule. Run it again.</span></div>
+      <div class="cheat-item"><b>Steps</b><span>Print the count after every rule.</span></div>
+      <div class="cheat-item"><b>Missing date</b><span>Decide it in a sentence: in, out or apart.</span></div>
+      <div class="cheat-item"><b>Brackets</b><span>Put them around every "or".</span></div>
+      <div class="cheat-item"><b>Freshness</b><span>As often as the message can embarrass you.</span></div>
+      <div class="cheat-item"><b>Three checks</b><span>Permission, size, five names.</span></div>
+    </div>
+  </section>
+
+  <div class="callout next">
+    <span class="nx-pill">Next session</span>
+    <p>The list is right, and it sits in the wrong place. The email tool has never seen it. Session 4 sends it over, night after night, and lets 90 days pass. Then you break it twice: once without a contact limit, and once with a sync that comes too late.</p>
+  </div>
+
+  <footer class="pagefoot">
+    <span>Session 3 of 6 · learn-cdp-crm-lifecycle-with-phoebe · by Phoebe Fu &nbsp;·&nbsp; 📚 <a href="https://phoebefu6.github.io/learn-with-phoebe/">Learn with Phoebe ↗</a></span>
+    <span><a href="02-what-a-cdp-does.html">← Prev: What a CDP does, and does not</a> &nbsp;·&nbsp; <a href="04-sending-it-back-out.html">Next: Sending it back out: reverse ETL →</a></span>
+  </footer>
+
+</main>
+
+<script src="../assets/cdc-data.js?v=1"></script>
+<script src="../assets/cdc-live.js?v=1"></script>
+<script src="../assets/cdc-widgets.js?v=1"></script>
+<script src="../assets/app.js?v=1"></script>
+</body>
+</html>
